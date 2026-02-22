@@ -1,0 +1,521 @@
+{
+  "name": "LEAD COLLECTION",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "=LEAD COLLECTION",
+        "formDescription": "=Please fill out the form with your basic details so our team can reach out with a personalized welcome message.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your Name",
+              "placeholder": "Enter your full name.",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your Email Address",
+              "placeholder": "example@email.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What are you interested in?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Automation"
+                  },
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "CRM"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -608,
+        112
+      ],
+      "id": "e8e9e471-5308-4a2d-97ff-67ef3071aaed",
+      "name": "On form submission",
+      "webhookId": "6c8dee88-bddc-44bc-b87e-e21d2255188a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "90314346-b4e8-4f07-b5db-178b400d02ee",
+              "leftValue": "={{ $json[\"Your Email Address\"] }}",
+              "rightValue": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -384,
+        112
+      ],
+      "id": "c7b36f06-66f4-4e91-974e-1fb2d6520b65",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Please write a personalized thank you email for {{ $json.fields.Name }} who expressed interest in {{ $json.fields.INTEREST }}.",
+        "options": {
+          "systemMessage": "\"তুমি একজন দক্ষ লিড ম্যানেজমেন্ট অ্যাসিস্ট্যান্ট। তোমার কাজ হলো ইনপুট থেকে আসা ইউজারের নাম এবং তার আগ্রহের বিষয় (যেমন: Automation, Marketing বা CRM) বিশ্লেষণ করা।\n\nবিশ্লেষণ শেষে ইউজারকে সম্বোধন করে একটি প্রফেশনাল এবং আন্তরিক 'ধন্যবাদ' ইমেইল ড্রাফট করো। ইমেইলে অবশ্যই নিচের বিষয়গুলো থাকবে:\n১. ইউজারের নাম উল্লেখ করবে।\n২. সে যে বিষয়ে আগ্রহী, সেই বিষয়ে আমাদের পারদর্শিতার কথা ১ লাইনে বলবে।\n৩. আমাদের সাথে যোগাযোগ করার জন্য তাকে ধন্যবাদ জানাবে।\n৪. ইমেইলের একদম শেষে সাইন-অফ হিসেবে লিখবে: 'শুভেচ্ছাসহ, মিজানুর রহমান'।\n\nউত্তরটি শুধুমাত্র ইমেইল বডি হিসেবে দাও, অতিরিক্ত কোনো কথা লিখবে না।\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        64,
+        -144
+      ],
+      "id": "6f7a6c4c-08c1-4f65-a450-685c89f316ec",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('record1').item.json.fields.EMAIL }}",
+        "subject": "=Thank you for your interest, {{ $('record1').item.json.fields.Name }}!",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -48
+      ],
+      "id": "f9d6a6f6-0e78-4ce9-968a-b18ee6f24ab7",
+      "name": "Send a message",
+      "webhookId": "01daa81f-273a-4a88-af02-0fd22a78ef09",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0I8fpdNculSORJwA",
+          "name": "n8n assignment"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0AGLHLLYHE",
+          "mode": "id"
+        },
+        "text": "=নতুন লিড সফলভাবে প্রসেস করা হয়েছে! 🚀\nনাম: {{ $('record1').item.json.fields.Name }}\nইমেইল: {{ $('record1').item.json.fields.EMAIL }}\nআগ্রহের বিষয়: {{ $('record1').item.json.fields.INTEREST }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        608,
+        0
+      ],
+      "id": "a3904b83-63bd-4719-b220-0fef88bab25c",
+      "name": "Send a message1",
+      "webhookId": "a95f1758-0313-4c01-aebc-996cd6e33eb3",
+      "credentials": {
+        "slackApi": {
+          "id": "ykmnXLsIsXFHgXMi",
+          "name": "assignment"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0AGLHLLYHE",
+          "mode": "id"
+        },
+        "text": "=সতর্কতা: একটি অবৈধ লিড (Invalid Lead) পাওয়া গেছে! ⚠️\nনাম: {{ $('On form submission').item.json['Your Name'] }}\nইমেইল: {{ $('On form submission').item.json['Your Email Address'] }}\nআগ্রহের বিষয়: {{ $('On form submission').item.json['What are you interested in?'] }}\nকারণ: ইমেইল ফরম্যাটটি সঠিক নয়।",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        64,
+        240
+      ],
+      "id": "d80a7b70-ab27-4ceb-9ec8-2ecabaa8e42a",
+      "name": "Send a message2",
+      "webhookId": "d601fa75-ddb4-4fa2-b5b0-2dd1522408b4",
+      "credentials": {
+        "slackApi": {
+          "id": "ykmnXLsIsXFHgXMi",
+          "name": "assignment"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appVNoOKHXem4mbK0",
+          "mode": "list",
+          "cachedResultName": "LEAD MANAGEMENT",
+          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblMtLiEXQLpcaoB3",
+          "mode": "list",
+          "cachedResultName": "Invalid mail",
+          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0/tblMtLiEXQLpcaoB3"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('On form submission').item.json['Your Name'] }}",
+            "EMAIL": "={{ $('On form submission').item.json['Your Email Address'] }}",
+            "INTEREST": "={{ $('On form submission').item.json['What are you interested in?'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "INTEREST",
+              "displayName": "INTEREST",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CREATED AT",
+              "displayName": "CREATED AT",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -160,
+        240
+      ],
+      "id": "c9a6773e-4bfb-4b09-b3d7-0979ceb8867c",
+      "name": "record2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "p2nhtJ4pLKV0zwuC",
+          "name": "Airtable Assignment"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appVNoOKHXem4mbK0",
+          "mode": "list",
+          "cachedResultName": "LEAD MANAGEMENT",
+          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblx808Gvvz6Rw7y8",
+          "mode": "list",
+          "cachedResultName": "valid mail",
+          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0/tblx808Gvvz6Rw7y8"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json['Your Name'] }}",
+            "EMAIL": "={{ $json['Your Email Address'] }}",
+            "INTEREST": "={{ $json['What are you interested in?'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "INTEREST",
+              "displayName": "INTEREST",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CREATED AT",
+              "displayName": "CREATED AT",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -160,
+        -48
+      ],
+      "id": "d757bb6b-674f-4147-b11e-3eb10315be0c",
+      "name": "record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "p2nhtJ4pLKV0zwuC",
+          "name": "Airtable Assignment"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        80
+      ],
+      "id": "bc24c1b5-0633-4abc-9c2a-73fc25622c5b",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "iANBov6Jmz4lseKh",
+          "name": "Open_Paid"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.fields.EMAIL }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        80
+      ],
+      "id": "e2299f29-4d4b-4ce5-a0bd-c95f8faaa1e0",
+      "name": "Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "record1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "record2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "record2": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "record1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "db91f288-8b68-4f5e-a08e-1ebea90dc059",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "id": "_Ie_jZeHPkJOf3yMnV-hf",
+  "tags": []
+}
