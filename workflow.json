@@ -48,8 +48,7 @@
         112
       ],
       "id": "e8e9e471-5308-4a2d-97ff-67ef3071aaed",
-      "name": "On form submission",
-      "webhookId": "6c8dee88-bddc-44bc-b87e-e21d2255188a"
+      "name": "On form submission"
     },
     {
       "parameters": {
@@ -118,21 +117,14 @@
         -48
       ],
       "id": "f9d6a6f6-0e78-4ce9-968a-b18ee6f24ab7",
-      "name": "Send a message",
-      "webhookId": "01daa81f-273a-4a88-af02-0fd22a78ef09",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "0I8fpdNculSORJwA",
-          "name": "n8n assignment"
-        }
-      }
+      "name": "Send a message"
     },
     {
       "parameters": {
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "value": "C0AGLHLLYHE",
+          "value": "YOUR_SLACK_CHANNEL_ID",
           "mode": "id"
         },
         "text": "=নতুন লিড সফলভাবে প্রসেস করা হয়েছে! 🚀\nনাম: {{ $('record1').item.json.fields.Name }}\nইমেইল: {{ $('record1').item.json.fields.EMAIL }}\nআগ্রহের বিষয়: {{ $('record1').item.json.fields.INTEREST }}",
@@ -147,21 +139,14 @@
         0
       ],
       "id": "a3904b83-63bd-4719-b220-0fef88bab25c",
-      "name": "Send a message1",
-      "webhookId": "a95f1758-0313-4c01-aebc-996cd6e33eb3",
-      "credentials": {
-        "slackApi": {
-          "id": "ykmnXLsIsXFHgXMi",
-          "name": "assignment"
-        }
-      }
+      "name": "Send a message1"
     },
     {
       "parameters": {
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "value": "C0AGLHLLYHE",
+          "value": "YOUR_SLACK_CHANNEL_ID",
           "mode": "id"
         },
         "text": "=সতর্কতা: একটি অবৈধ লিড (Invalid Lead) পাওয়া গেছে! ⚠️\nনাম: {{ $('On form submission').item.json['Your Name'] }}\nইমেইল: {{ $('On form submission').item.json['Your Email Address'] }}\nআগ্রহের বিষয়: {{ $('On form submission').item.json['What are you interested in?'] }}\nকারণ: ইমেইল ফরম্যাটটি সঠিক নয়।",
@@ -176,31 +161,24 @@
         240
       ],
       "id": "d80a7b70-ab27-4ceb-9ec8-2ecabaa8e42a",
-      "name": "Send a message2",
-      "webhookId": "d601fa75-ddb4-4fa2-b5b0-2dd1522408b4",
-      "credentials": {
-        "slackApi": {
-          "id": "ykmnXLsIsXFHgXMi",
-          "name": "assignment"
-        }
-      }
+      "name": "Send a message2"
     },
     {
       "parameters": {
         "operation": "create",
         "base": {
           "__rl": true,
-          "value": "appVNoOKHXem4mbK0",
+          "value": "YOUR_AIRTABLE_BASE_ID",
           "mode": "list",
           "cachedResultName": "LEAD MANAGEMENT",
-          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0"
+          "cachedResultUrl": ""
         },
         "table": {
           "__rl": true,
-          "value": "tblMtLiEXQLpcaoB3",
+          "value": "INVALID_LEADS_TABLE_ID",
           "mode": "list",
           "cachedResultName": "Invalid mail",
-          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0/tblMtLiEXQLpcaoB3"
+          "cachedResultUrl": ""
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -268,30 +246,24 @@
         240
       ],
       "id": "c9a6773e-4bfb-4b09-b3d7-0979ceb8867c",
-      "name": "record2",
-      "credentials": {
-        "airtableTokenApi": {
-          "id": "p2nhtJ4pLKV0zwuC",
-          "name": "Airtable Assignment"
-        }
-      }
+      "name": "record2"
     },
     {
       "parameters": {
         "operation": "create",
         "base": {
           "__rl": true,
-          "value": "appVNoOKHXem4mbK0",
+          "value": "YOUR_AIRTABLE_BASE_ID",
           "mode": "list",
           "cachedResultName": "LEAD MANAGEMENT",
-          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0"
+          "cachedResultUrl": ""
         },
         "table": {
           "__rl": true,
-          "value": "tblx808Gvvz6Rw7y8",
+          "value": "VALID_LEADS_TABLE_ID",
           "mode": "list",
           "cachedResultName": "valid mail",
-          "cachedResultUrl": "https://airtable.com/appVNoOKHXem4mbK0/tblx808Gvvz6Rw7y8"
+          "cachedResultUrl": ""
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -359,13 +331,7 @@
         -48
       ],
       "id": "d757bb6b-674f-4147-b11e-3eb10315be0c",
-      "name": "record1",
-      "credentials": {
-        "airtableTokenApi": {
-          "id": "p2nhtJ4pLKV0zwuC",
-          "name": "Airtable Assignment"
-        }
-      }
+      "name": "record1"
     },
     {
       "parameters": {
@@ -384,13 +350,7 @@
         80
       ],
       "id": "bc24c1b5-0633-4abc-9c2a-73fc25622c5b",
-      "name": "OpenAI",
-      "credentials": {
-        "openAiApi": {
-          "id": "iANBov6Jmz4lseKh",
-          "name": "Open_Paid"
-        }
-      }
+      "name": "OpenAI"
     },
     {
       "parameters": {
@@ -408,7 +368,6 @@
       "name": "Memory"
     }
   ],
-  "pinData": {},
   "connections": {
     "On form submission": {
       "main": [
@@ -506,16 +465,9 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": false
-  },
-  "versionId": "db91f288-8b68-4f5e-a08e-1ebea90dc059",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
-  },
-  "id": "_Ie_jZeHPkJOf3yMnV-hf",
-  "tags": []
+  }
 }
